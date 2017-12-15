@@ -1,12 +1,12 @@
 # Flow Models
 Three different compressible flow models are implemented in HAMeRS. They are respectively:
-1. Single-species conservative model
-2. Multi-species conservative model with isothermal and isobaric assumptions
-3. Multi-species model with isobaric assumption by Allaire et al.
+1. [Single-species conservative model](#single-species)
+2. [Multi-species conservative model with isothermal and isobaric equilibrium assumptions](#multi-species-conservative)
+3. [Multi-species model with isobaric equilibrium assumption by Allaire et al.](#multi-species-allaire)
 
 In each of the models, there are respectively the Euler (inviscid) and Navier-Stokes (viscous) versions.
 
-## 1. Single-Species Conservative Model
+## 1. Single-Species Conservative Model <a id="single-species"></a>
 ### a. Euler Version
 The governing equations are:
 
@@ -33,7 +33,7 @@ The conductive flux is implemented as:
   <img src="https://latex.codecogs.com/gif.latex?%5Cpmb%7Bq_c%7D%20%3D%20-%20%5Ckappa%20%5Cnabla%20T">
 </p>
 
-## 2. Multi-Species Conservative Model
+## 2. Multi-Species Conservative Model with Isothermal and Isobaric Equilibrium Assumptions <a id="multi-species-conservative"></a>
 ### a. Euler Version
 The governing equations are:
 
@@ -72,7 +72,7 @@ The inter-species diffusional enthalpy flux suggested by Cook is given by:
   <img src="https://latex.codecogs.com/gif.latex?%5Cpmb%7Bq_d%7D%20%3D%20%5Csum%5E%7BN%7D_%7Bi%3D1%7D%20h_i%20%5Cpmb%7BJ_i%7D">
 </p>
 
-## 2. Multi-Species Model by Allaire et al.
+## 2. Multi-Species Model with Isobaric Equilibrium Assumption by Allaire et al.  <a id="multi-species-allaire"></a>
 ### a. Euler Version
 The governing equations are:
 

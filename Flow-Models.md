@@ -72,7 +72,7 @@ The inter-species diffusional enthalpy flux suggested by Cook is given by:
   <img src="https://latex.codecogs.com/gif.latex?%5Cpmb%7Bq_d%7D%20%3D%20%5Csum%5E%7BN%7D_%7Bi%3D1%7D%20h_i%20%5Cpmb%7BJ_i%7D">
 </p>
 
-## 2. Multi-Species Quasi-Conservative Model with Isobaric Equilibrium Assumption by Allaire et al.  <a id="multi-species-allaire"></a>
+## 3. Multi-Species Quasi-Conservative Model with Isobaric Equilibrium Assumption by Allaire et al.  <a id="multi-species-allaire"></a>
 ### a. Euler Version
 The governing equations are:
 

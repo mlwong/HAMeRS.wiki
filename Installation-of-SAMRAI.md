@@ -1,6 +1,8 @@
 # Installation of SAMRAI
 [Structured Adaptive Mesh Refinement Application Infrastructure](https://computation.llnl.gov/project/SAMRAI/) (SAMRAI) is an Adaptive Mesh Refinement (AMR) library from the [Lawrence Livermore National Laboratory](https://www.llnl.gov/) (LLNL). HAMeRS mainly uses the SAMRAI library for the dynamic load balancing of cells at different refinement levels, communication of data through MPI, and storage of restart data and visualization data in the `.samrai` format. The visualization data can be opened by either the distributed, parallel visualization tool [VisIt](https://wci.llnl.gov/simulation/computer-codes/visit/) by [LLNL](https://www.llnl.gov/) or the [Flow Physics and Aeroacoustics Toolbox with Python](https://fpal.stanford.edu/floatpy/) (FloATPy) of [Flow Physics and Aeroacoustics Laboratory](https://fpal.stanford.edu/) (FPAL) at the [Department of Aeronautics and Astronautics](https://aa.stanford.edu/) of [Stanford University](https://www.stanford.edu/).
 
+To compile SAMRAI, Boost library has to be installed first. Also, to output the restart and visualization files, HDF5 library is required.
+
 ## Compilation of SAMRAI
 To compile SAMRAI on a machine/cluster, we first need to make sure that Boost and HDF5 libraries are already installed on the machine/cluster. Then, we need to set the environment paths for the Boost and HDF5 libraries:
 ```

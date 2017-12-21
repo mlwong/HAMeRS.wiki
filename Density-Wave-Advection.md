@@ -170,10 +170,6 @@ TimeRefinementIntegrator
     max_integrator_steps = 10000 // Max number of simulation timesteps
 }
 ```
-The default `TreeLoadBalancer` is used as `LoadBalancer`.
-```
-LoadBalancer{}
-```
 The timers in the classes `apps::main::*`, `apps::Euler::*`, `algs::GriddingAlgorithm::*` are printed. The details can be found in `SAMRAI::tbox::TimerManager` of the SAMRAI document.
 ```
 TimerManager

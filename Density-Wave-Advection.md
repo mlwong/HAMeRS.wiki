@@ -7,6 +7,13 @@ In this tutorial, the setup of a simulation of advection of density/entropy wave
 * One level of adaptive mesh refinement using Jameson sensor on density field to identify regions for refinement
 * Periodic boundary conditions 
 
+## Problem Description
+This is a non-dimensional single-species problem which involves the advection of a square region of heavier gas surrounded by ambient lighter gas. The initial conditions of the problem is:
+<p align="center">
+  <img src="https://latex.codecogs.com/gif.latex?%5Cbegin%7Balign*%7D%20%5Cleft%28%20%5Crho%2C%20u%2C%20v%2C%20p%20%5Cright%29%20%3D%20%5Cbegin%7Bcases%7D%20%5Cleft%2810.0%2C%201.0%2C%201.0%2C%201.0%20%5Cright%29%2C%20%26%5Cleft%7C%20x%20-%200.5%20%5Cright%7C%20%3C%201/3%20%5C%20%5Cmathrm%7Band%7D%20%5C%20%5Cleft%7C%20y%20-%200.5%20%5Cright%7C%20%3C%201/3%20%5C%5C%20%5Cleft%281.0%2C%201.0%2C%201.0%2C%201.0%20%5Cright%29%2C%20%26%5Cmathrm%7Botherwise%7D%20%5Cend%7Bcases%7D%20%5Cend%7Balign*%7D">
+</p>
+The ratio of specific heats is 1.4 and the gas constant is 1.0. The problem has a size of [0, 1) x [0, 1).
+
 ## Initial Conditions
 The file containing the initial conditions of this problem (`DensityWaveAdvection2D.cpp`) can be found in `problems/Euler` and the initial conditions should be set up by `ln -sf <absolute path to DensityWaveAdvection2D.cpp> src/apps/Euler/EulerInitialConditions.cpp`. The code has to be re-compiled after the link to the actual initial condition file is set.
 
@@ -16,7 +23,7 @@ The configurations of the input file are discussed in this section. The input fi
 Application = "Euler"
 ```
 
-After that, configurations have to be done on the Euler application. Properties of the application such as the project name, the number of species, flow model, equation of state, method of inviscid flux derivative, etc. are all specified inside the block of `Euler`:
+After that, configurations have to be done on the Euler application. Properties of the application such as project name, number of species, flow model, equation of state, method of inviscid flux derivative, etc. are all specified inside the block of `Euler`:
 ```
 Euler
 {
@@ -63,9 +70,9 @@ Euler
     }
 }
 ```
-The block for boundary conditions `Boundary_data` is empty since the problem is periodic in all directions. The periodicity of the problem is set in another block `CartesianGeometry`.
+The block for boundary conditions `Boundary_data` is empty since the problem is periodic in all directions. The periodicity of the problem is set in another block `CartesianGeometry`. Since `flow_model` is chosen to be `SINGLE_SPECIES`, `num_species` can only be set as 1. Otherwise, error will be shown. `Gradient_tagger` is included in this block to set the parameters of the gradient tagger. This is consistent with the adoption of gradient tagger in `ExtendedTagAndInitialize`. The Jameson gradient sensor based on density field is chosen to tag cells for refinement.
 
-The next important block to set after `Euler` is `Main`. There are options to choose the dimension of the simulation, the log file settings, the visualization file settings and and the restart file settings. In this tutorial, the following options are chosen: 
+The next important block to be set after `Euler` is `Main`. There are options to choose the dimension of the simulation, the log file, visualization file and restart file settings. In this tutorial, the following options are chosen: 
 ```
 Main
 {
@@ -95,11 +102,11 @@ Main
     restart_interval = -1
 }
 ```
-The computation domain is set in `CartesianGeometry`. The periodicity of the domain is also set in this block:
+The computational domain is set in `CartesianGeometry`. The periodicity of the domain is also set in this block:
 ```
 CartesianGeometry
 {
-   domain_boxes = [(0, 0), (127, 127)] // Lower and upper indices of compuation domain
+   domain_boxes = [(0, 0), (127, 127)] // Lower and upper indices of compuational domain
    x_lo         = 0.0, 0.0             // Lower end of computational domain
    x_up         = 1.0, 1.0             // Upper end of computational domain
 
@@ -115,7 +122,7 @@ ExtendedTagAndInitialize
     tagging_method = "GRADIENT_DETECTOR"
 }
 ```
-The parameters of adaptive mesh refinement are set in `PatcHierarchy`. In this tutorial, the maximum number of mesh levels is set to 2. This is equivalent to having one level of refinement.
+The parameters of adaptive mesh refinement are set in `PatcHierarchy`. In this tutorial, the maximum number of mesh levels is set to 2. This is equivalent to having one level of refinement. The details of this block can be referred to `SAMRAI::hier::PatchHierarchy` of the SAMRAI document.
 ```
 PatchHierarchy
 {
@@ -132,75 +139,45 @@ PatchHierarchy
     {
         // Largest patch allowed in hierarchy
         level_0 =  1000, 1000
-        // all finer levels will use same values as level_0...
     }
 
     smallest_patch_size
     {
        level_0 =  4, 4
-       // all finer levels will use same values as level_0...
     }
 }
 ```
-
+`GriddingAlgorithm` manages AMR patch hierarchy construction operations in SAMRAI. Default settings of `GriddingAlgorithm` is used. The details of this block can be referred to `SAMRAI::mesh::GriddingAlgorithm` of the SAMRAI document.
 ```
 GriddingAlgorithm{}
 ```
-
+The Runge-Kutta (RK) time integration method and Courant–Friedrichs–Lewy (CFL) condition are set in `RungeKuttaLevelIntegrator`. Since `RungeKuttaWeights` are not specified in this block, the default TVD-RK3 scheme is used for time integration.
 ```
-// Refer to RungeKuttaLevelIntegrator for input
 RungeKuttaLevelIntegrator{
-   cfl                       = 0.4e0   // Max cfl factor used in problem
-   cfl_init                  = 0.4e0   // Initial cfl factor
+   cfl                       = 0.4e0 // Max cfl factor used in problem
+   cfl_init                  = 0.4e0 // Initial cfl factor
    lag_dt_computation        = FALSE
    use_ghosts_to_compute_dt  = TRUE
-
-   /*
-   // SSPRK(5,4) Runge-Kutta scheme
-   RungeKuttaWeights{
-      number_steps   = 5
-
-      alpha_0        = 1.0
-      alpha_1        = 0.444370493651235, 0.555629506348765
-      alpha_2        = 0.620101851488403, 0.0, 0.379898148511597
-      alpha_3        = 0.178079954393132, 0.0, 0.0, 0.821920045606868
-      alpha_4        = 0.0, 0.0, 0.517231671970585, 0.096059710526147, 0.386708617503269
-
-      beta_0         = 0.391752226571890
-      beta_1         = 0.0, 0.368410593050371
-      beta_2         = 0.0, 0.0, 0.251891774271694
-      beta_3         = 0.0, 0.0, 0.0, 0.544974750228521
-      beta_4         = 0.0, 0.0, 0.0, 0.063692468666290, 0.226007483236906
-
-      gamma_0        = 0.146811876084787
-      gamma_1        = 0.0, 0.248482909444976
-      gamma_2        = 0.0, 0.0, 0.104258830331981
-      gamma_3        = 0.0, 0.0, 0.0, 0.210746432235061
-      gamma_4        = 0.0, 0.0, 0.0, 0.063692468666290, 0.226007483236906
-   }
-   */
 }
 ```
-
+`TimeRefinementIntegrator` mainly specifies the start and end time of the simulation. The details can be referred to `SAMRAI::algs::TimeRefinementIntegrator` of the SAMRAI document.
 ```
-// Refer to algs::TimeRefinementIntegrator for input
 TimeRefinementIntegrator
 {
-    start_time           = 0.0e0    // Initial simulation time
-    end_time             = 1.0e0    // Final simulation time
-    grow_dt              = 1.0e0    // Growth factor for timesteps
-    max_integrator_steps = 10000    // Max number of simulation timesteps
+    start_time           = 0.0e0 // Initial simulation time
+    end_time             = 1.0e0 // Final simulation time
+    grow_dt              = 1.0e0 // Growth factor for timesteps
+    max_integrator_steps = 10000 // Max number of simulation timesteps
 }
 ```
-
+The default `TreeLoadBalancer` is used as `LoadBalancer`.
 ```
-// Load balancer to use. Default to use TreeLoadBalancer
 LoadBalancer{}
 ```
-
+The timers in the classes `apps::main::*`, `"apps::Euler::*"`, `"algs::GriddingAlgorithm::*"` are printed. The details can be found in `SAMRAI::tbox::TimerManager` of the SAMRAI document.
 ```
-// Refer to tbox::TimerManager for input
-TimerManager{
+TimerManager
+{
    print_threshold = 0.01
    timer_list      = "apps::main::*",
                      "apps::Euler::*",
@@ -208,4 +185,12 @@ TimerManager{
 }
 ```
 
-
+## Running HAMeRS
+To run the simulation with one core, first put the input file inside a directory named `tutorial` under `HAMeRS`. Then, execute the built `main` executable inside `build/src/exec/main` with the input file:
+```
+../build/exec/main <input filename>
+```
+To run the simulation with multiple cores, you can try `mpirun/mpiexec/srun`, depending on the MPI library used for the compilation of HAMeRS. For example, if `mpirun` is used:
+```
+mpirun -np <number of processors> ../build/src/exec/main <input filename>
+```

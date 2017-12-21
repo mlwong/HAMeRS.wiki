@@ -12,7 +12,7 @@ This is a non-dimensional single-species problem which involves the advection of
 <p align="center">
   <img src="https://latex.codecogs.com/gif.latex?%5Cbegin%7Balign*%7D%20%5Cleft%28%20%5Crho%2C%20u%2C%20v%2C%20p%20%5Cright%29%20%3D%20%5Cbegin%7Bcases%7D%20%5Cleft%2810.0%2C%201.0%2C%201.0%2C%201.0%20%5Cright%29%2C%20%26%5Cleft%7C%20x%20-%200.5%20%5Cright%7C%20%3C%201/3%20%5C%20%5Cmathrm%7Band%7D%20%5C%20%5Cleft%7C%20y%20-%200.5%20%5Cright%7C%20%3C%201/3%20%5C%5C%20%5Cleft%281.0%2C%201.0%2C%201.0%2C%201.0%20%5Cright%29%2C%20%26%5Cmathrm%7Botherwise%7D%20%5Cend%7Bcases%7D%20%5Cend%7Balign*%7D">
 </p>
-The ratio of specific heats is 1.4 and the gas constant is 1.0. The problem has a size of [0, 1) x [0, 1).
+The ratio of specific heats is 1.4 and the gas constant is 1.0. The problem has a size of [0.0, 1.0) x [0.0, 1.0).
 
 ## Initial Conditions
 The file containing the initial conditions of this problem (`DensityWaveAdvection2D.cpp`) can be found in `problems/Euler` and the initial conditions should be set up by `ln -sf <absolute path to DensityWaveAdvection2D.cpp> src/apps/Euler/EulerInitialConditions.cpp`. The code has to be re-compiled after the link to the actual initial condition file is set.

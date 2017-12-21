@@ -131,7 +131,7 @@ PatchHierarchy
 
     ratio_to_coarser
     {
-        // vector ratio to next coarser level
+        // Vector ratio to next coarser level
         level_1 = 2, 2
     }
 

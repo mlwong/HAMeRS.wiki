@@ -194,3 +194,11 @@ To run the simulation with multiple cores, you can try `mpirun/mpiexec/srun`, de
 ```
 mpirun -np <number of processors> ../build/src/exec/main <input filename>
 ```
+
+## Visualization using VisIt
+The data can be visualized by opening `dumps.visit` inside the folder `viz_2D_density_wave_advection` with VisIt. The figures below show the density field and AMR mesh at different times generated from VisIt:
+[[/images/tutorials/tutorial_01/density_t_0_00.PNG|width=500px]]
+[[/images/tutorials/tutorial_01/density_t_0_25.PNG|width=500px]]
+[[/images/tutorials/tutorial_01/density_t_0_50.PNG|width=500px]]
+[[/images/tutorials/tutorial_01/density_t_0_75.PNG|width=500px]]
+[[/images/tutorials/tutorial_01/density_t_1_00.PNG|width=500px]]

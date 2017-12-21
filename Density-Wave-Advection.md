@@ -137,7 +137,6 @@ PatchHierarchy
 
     largest_patch_size
     {
-        // Largest patch allowed in hierarchy
         level_0 =  1000, 1000
     }
 
@@ -153,7 +152,8 @@ GriddingAlgorithm{}
 ```
 The Runge-Kutta (RK) time integration method and Courant–Friedrichs–Lewy (CFL) condition are set in `RungeKuttaLevelIntegrator`. Since `RungeKuttaWeights` are not specified in this block, the default TVD-RK3 scheme is used for time integration.
 ```
-RungeKuttaLevelIntegrator{
+RungeKuttaLevelIntegrator
+{
    cfl                       = 0.4e0 // Max cfl factor used in problem
    cfl_init                  = 0.4e0 // Initial cfl factor
    lag_dt_computation        = FALSE

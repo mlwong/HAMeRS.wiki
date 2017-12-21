@@ -65,7 +65,7 @@ Euler
         {
             Jameson_gradient_variables = "DENSITY"
 
-            Jameson_gradient_tol = 0.0001
+            Jameson_gradient_tol = 2.0e-4
         }
     }
 }

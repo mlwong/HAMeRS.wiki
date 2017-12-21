@@ -2,10 +2,10 @@
 
 ## Tutorial Goal
 In this tutorial, the setup of a simulation of advection of density/entropy wave in a two-dimensional domain is demonstrated. This is an inviscid, single-species and fully periodic problem. The following capabilities of HAMeRS will be shown:
-* Sixth-order shock capturing method WCNS-LD
+* Sixth-order shock capturing method WCNS6-LD
 * Third-order TVD-RK3 time integration method
 * One level of adaptive mesh refinement using Jameson sensor on density field to identify regions for refinement
-* Periodic boundary conditions 
+* Periodic boundary conditions
 
 ## Problem Description
 This is a non-dimensional single-species problem which involves the advection of a square region of heavier gas surrounded by ambient lighter gas. The initial conditions of the problem is:

@@ -4,7 +4,6 @@
 In this tutorial, the setup of a simulation of compressible Couette flow in a two-dimensional domain is demonstrated. This is a viscous, single-species problem. The following capabilities of HAMeRS will be shown:
 * Fifth-order shock capturing method WCNS5-JS
 * Sixth-order conservative and non-conservative viscous flux methods
-* Fourth-order SSP-RK54 time integration method
 * No-slip boundary conditions
 
 ## Problem Description

@@ -106,12 +106,12 @@ The computational domain is set in `CartesianGeometry`. The periodicity of the d
 ```
 CartesianGeometry
 {
-   domain_boxes = [(0, 0), (127, 127)] // Lower and upper indices of compuational domain
-   x_lo         = 0.0, 0.0             // Lower end of computational domain
-   x_up         = 1.0, 1.0             // Upper end of computational domain
+    domain_boxes = [(0, 0), (127, 127)] // Lower and upper indices of compuational domain
+    x_lo         = 0.0, 0.0             // Lower end of computational domain
+    x_up         = 1.0, 1.0             // Upper end of computational domain
 
-   // Periodic_dimension. A non-zero value indicates that the direction is periodic
-   periodic_dimension = 1, 1
+    // Periodic_dimension. A non-zero value indicates that the direction is periodic
+    periodic_dimension = 1, 1
 }
 ```
 The tagging method to tag cells for mesh refinement is chosen in `ExtendedTagAndInitialize`:
@@ -154,10 +154,10 @@ The Runge-Kutta (RK) time integration method and Courant–Friedrichs–Lewy (CF
 ```
 RungeKuttaLevelIntegrator
 {
-   cfl                       = 0.4e0 // Max cfl factor used in problem
-   cfl_init                  = 0.4e0 // Initial cfl factor
-   lag_dt_computation        = FALSE
-   use_ghosts_to_compute_dt  = TRUE
+    cfl                      = 0.4e0 // Max cfl factor used in problem
+    cfl_init                 = 0.4e0 // Initial cfl factor
+    lag_dt_computation       = FALSE
+    use_ghosts_to_compute_dt = TRUE
 }
 ```
 `TimeRefinementIntegrator` mainly specifies the start and end time of the simulation. The details can be referred to `SAMRAI::algs::TimeRefinementIntegrator` of the SAMRAI document.
@@ -174,10 +174,10 @@ The timers in the classes `apps::main::*`, `apps::Euler::*`, `algs::GriddingAlgo
 ```
 TimerManager
 {
-   print_threshold = 0.01
-   timer_list      = "apps::main::*",
-                     "apps::Euler::*",
-                     "algs::GriddingAlgorithm::*"
+    print_threshold = 0.01
+    timer_list      = "apps::main::*",
+                      "apps::Euler::*",
+                      "algs::GriddingAlgorithm::*"
 }
 ```
 

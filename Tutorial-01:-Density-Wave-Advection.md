@@ -1,4 +1,4 @@
-# Density Wave Advection
+# Tutorial 01: Density Wave Advection
 
 ## Tutorial Goal
 In this tutorial, the setup of a simulation of advection of density/entropy wave in a two-dimensional domain is demonstrated. This is an inviscid, single-species and fully periodic problem. The following capabilities of HAMeRS will be shown:
@@ -182,7 +182,7 @@ TimerManager
 ```
 
 ## Running HAMeRS
-To run the simulation with one core, first put the input file inside a directory named `tutorial` under `HAMeRS`. Then, execute the built `main` executable inside `build/src/exec/main` with the input file:
+To run the simulation with one core, first put the input file inside a directory named `tutorial_01` under `HAMeRS`. Then, execute the built `main` executable inside `build/src/exec/main` with the input file:
 ```
 ../build/exec/main <input filename>
 ```

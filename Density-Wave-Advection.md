@@ -1,18 +1,18 @@
-# Density Wave Advection
+# Tutorial 01: Density Wave Advection
 
 ## Tutorial Goal
 In this tutorial, the setup of a simulation of advection of density/entropy wave in a two-dimensional domain is demonstrated. This is an inviscid, single-species and fully periodic problem. The following capabilities of HAMeRS will be shown:
-* Sixth-order shock capturing method WCNS-LD
+* Sixth-order shock capturing method WCNS6-LD
 * Third-order TVD-RK3 time integration method
 * One level of adaptive mesh refinement using Jameson sensor on density field to identify regions for refinement
-* Periodic boundary conditions 
+* Periodic boundary conditions
 
 ## Problem Description
 This is a non-dimensional single-species problem which involves the advection of a square region of heavier gas surrounded by ambient lighter gas. The initial conditions of the problem is:
 <p align="center">
   <img src="https://latex.codecogs.com/gif.latex?%5Cbegin%7Balign*%7D%20%5Cleft%28%20%5Crho%2C%20u%2C%20v%2C%20p%20%5Cright%29%20%3D%20%5Cbegin%7Bcases%7D%20%5Cleft%2810.0%2C%201.0%2C%201.0%2C%201.0%20%5Cright%29%2C%20%26%5Cleft%7C%20x%20-%200.5%20%5Cright%7C%20%3C%201/3%20%5C%20%5Cmathrm%7Band%7D%20%5C%20%5Cleft%7C%20y%20-%200.5%20%5Cright%7C%20%3C%201/3%20%5C%5C%20%5Cleft%281.0%2C%201.0%2C%201.0%2C%201.0%20%5Cright%29%2C%20%26%5Cmathrm%7Botherwise%7D%20%5Cend%7Bcases%7D%20%5Cend%7Balign*%7D">
 </p>
-The ratio of specific heats is 1.4 and the gas constant is 1.0. The problem has a size of [0, 1) x [0, 1).
+The ratio of specific heats is 1.4 and the gas constant is 1.0. The problem has a size of [0.0, 1.0) x [0.0, 1.0).
 
 ## Initial Conditions
 The file containing the initial conditions of this problem (`DensityWaveAdvection2D.cpp`) can be found in `problems/Euler` and the initial conditions should be set up by `ln -sf <absolute path to DensityWaveAdvection2D.cpp> src/apps/Euler/EulerInitialConditions.cpp`. The code has to be re-compiled after the link to the actual initial condition file is set.
@@ -106,12 +106,12 @@ The computational domain is set in `CartesianGeometry`. The periodicity of the d
 ```
 CartesianGeometry
 {
-   domain_boxes = [(0, 0), (127, 127)] // Lower and upper indices of compuational domain
-   x_lo         = 0.0, 0.0             // Lower end of computational domain
-   x_up         = 1.0, 1.0             // Upper end of computational domain
+    domain_boxes = [(0, 0), (127, 127)] // Lower and upper indices of compuational domain
+    x_lo         = 0.0, 0.0             // Lower end of computational domain
+    x_up         = 1.0, 1.0             // Upper end of computational domain
 
-   // Periodic_dimension. A non-zero value indicates that the direction is periodic
-   periodic_dimension = 1, 1
+    // Periodic_dimension. A non-zero value indicates that the direction is periodic
+    periodic_dimension = 1, 1
 }
 ```
 The tagging method to tag cells for mesh refinement is chosen in `ExtendedTagAndInitialize`:
@@ -131,13 +131,12 @@ PatchHierarchy
 
     ratio_to_coarser
     {
-        // vector ratio to next coarser level
+        // Vector ratio to next coarser level
         level_1 = 2, 2
     }
 
     largest_patch_size
     {
-        // Largest patch allowed in hierarchy
         level_0 =  1000, 1000
     }
 
@@ -153,11 +152,12 @@ GriddingAlgorithm{}
 ```
 The Runge-Kutta (RK) time integration method and Courant–Friedrichs–Lewy (CFL) condition are set in `RungeKuttaLevelIntegrator`. Since `RungeKuttaWeights` are not specified in this block, the default TVD-RK3 scheme is used for time integration.
 ```
-RungeKuttaLevelIntegrator{
-   cfl                       = 0.4e0 // Max cfl factor used in problem
-   cfl_init                  = 0.4e0 // Initial cfl factor
-   lag_dt_computation        = FALSE
-   use_ghosts_to_compute_dt  = TRUE
+RungeKuttaLevelIntegrator
+{
+    cfl                      = 0.4e0 // Max cfl factor used in problem
+    cfl_init                 = 0.4e0 // Initial cfl factor
+    lag_dt_computation       = FALSE
+    use_ghosts_to_compute_dt = TRUE
 }
 ```
 `TimeRefinementIntegrator` mainly specifies the start and end time of the simulation. The details can be referred to `SAMRAI::algs::TimeRefinementIntegrator` of the SAMRAI document.
@@ -170,23 +170,19 @@ TimeRefinementIntegrator
     max_integrator_steps = 10000 // Max number of simulation timesteps
 }
 ```
-The default `TreeLoadBalancer` is used as `LoadBalancer`.
-```
-LoadBalancer{}
-```
-The timers in the classes `apps::main::*`, `"apps::Euler::*"`, `"algs::GriddingAlgorithm::*"` are printed. The details can be found in `SAMRAI::tbox::TimerManager` of the SAMRAI document.
+The timers in the classes `apps::main::*`, `apps::Euler::*`, `algs::GriddingAlgorithm::*` are printed. The details can be found in `SAMRAI::tbox::TimerManager` of the SAMRAI document.
 ```
 TimerManager
 {
-   print_threshold = 0.01
-   timer_list      = "apps::main::*",
-                     "apps::Euler::*",
-                     "algs::GriddingAlgorithm::*"
+    print_threshold = 0.01
+    timer_list      = "apps::main::*",
+                      "apps::Euler::*",
+                      "algs::GriddingAlgorithm::*"
 }
 ```
 
 ## Running HAMeRS
-To run the simulation with one core, first put the input file inside a directory named `tutorial` under `HAMeRS`. Then, execute the built `main` executable inside `build/src/exec/main` with the input file:
+To run the simulation with one core, first put the input file inside a directory named `tutorial_01` under `HAMeRS`. Then, execute the built `main` executable inside `build/src/exec/main` with the input file:
 ```
 ../build/exec/main <input filename>
 ```
@@ -195,7 +191,7 @@ To run the simulation with multiple cores, you can try `mpirun/mpiexec/srun`, de
 mpirun -np <number of processors> ../build/src/exec/main <input filename>
 ```
 
-## Visualization using VisIt
+## Visualization Using VisIt
 The data can be visualized by opening `dumps.visit` inside the folder `viz_2D_density_wave_advection` with VisIt. The figures below show the density field and AMR mesh at different times generated from VisIt:
 [[/images/tutorials/tutorial_01/density_t_0_00.PNG|width=500px]]
 [[/images/tutorials/tutorial_01/density_t_0_25.PNG|width=500px]]

@@ -199,3 +199,4 @@ mpirun -np <number of processors> ../build/src/exec/main <input filename>
 
 ## Visualization Using VisIt
 The data can be visualized by opening `dumps.visit` inside the viz folder with VisIt. The figure below show the converged density field from VisIt:
+[[/images/tutorials/tutorial_02/density.png|width=500px]]

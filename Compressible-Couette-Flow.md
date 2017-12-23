@@ -147,7 +147,7 @@ CartesianGeometry
     periodic_dimension = 1, 0
 }
 ```
-Since only uniform grid is used in this tutorial, the block `ExtendedTagAndInitialize` is empty and `max_levels` is set to 1 in `PatchHierarchy`:
+Since uniform grid is used in this tutorial, the block `ExtendedTagAndInitialize` is empty and `max_levels` is set to 1 in `PatchHierarchy`:
 ```
 PatchHierarchy
 {
@@ -198,5 +198,6 @@ mpirun -np <number of processors> ../build/src/exec/main <input filename>
 ```
 
 ## Visualization Using VisIt
-The data can be visualized by opening `dumps.visit` inside the viz folder with VisIt. The figure below show the converged density field from VisIt:
+The data can be visualized by opening `dumps.visit` inside the viz folder with VisIt. The figure below shows the converged density field from VisIt:
+
 [[/images/tutorials/tutorial_02/density.png|width=500px]]

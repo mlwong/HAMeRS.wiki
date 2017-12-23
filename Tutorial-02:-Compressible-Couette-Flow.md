@@ -152,7 +152,7 @@ Since only uniform grid is used in this tutorial, the block `ExtendedTagAndIniti
 PatchHierarchy
 {
     // Maximum number of levels in hierarchy
-    max_levels = 2
+    max_levels = 1
 
     ratio_to_coarser
     {}

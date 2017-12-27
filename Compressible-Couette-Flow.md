@@ -188,6 +188,7 @@ TimeRefinementIntegrator
 }
 ```
 The settings for `Main`, `GriddingAlgorithm` and `TimerManager` are very similar to those of tutorial 1 and are not discussed here.
+
 ## Running HAMeRS
 To run the simulation with one core, first put the input file inside a directory named `tutorial_02` under `HAMeRS`. Then, execute the built `main` executable inside `build/src/exec/main` with the input file:
 ```

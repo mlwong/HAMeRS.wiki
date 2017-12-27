@@ -58,3 +58,91 @@ Euler
 ```
 The settings for `Main` is very similar to those of tutorial 1 except that `dim` is set to 3 in the block.
 
+The following settings are used for CartesianGeometry:
+```
+CartesianGeometry
+{
+    // Lower and upper indices of computational domain
+    domain_boxes = [(0, 0, 0), (31, 31, 31)]
+    x_lo         = 0.0, 0.0, 0.0                                           // Lower end of computational domain
+    x_up         = 6.283185307179586, 6.283185307179586, 6.283185307179586 // Upper end of computational domain
+
+    // Periodic dimension. A non-zero value indicates that the direction is periodic
+    periodic_dimension = 1, 1, 1
+}
+```
+Since uniform grid is used in this tutorial, the block ExtendedTagAndInitialize is empty and max_levels is set to 1 in PatchHierarchy:
+```
+PatchHierarchy
+{
+    // Maximum number of levels in hierarchy
+    max_levels = 1
+
+    ratio_to_coarser
+    {}
+
+    largest_patch_size
+    {
+        level_0 =  1000, 1000, 1000
+    }
+
+    smallest_patch_size
+    {
+       level_0 =  4, 4, 4
+    }
+}
+```
+The following settings are used for RungeKuttaLevelIntegrator and TimeRefinementIntegrator:
+```
+RungeKuttaLevelIntegrator
+{
+    cfl                      = 0.6e0 // Max cfl factor used in problem
+    cfl_init                 = 0.6e0 // Initial cfl factor
+    lag_dt_computation       = FALSE
+    use_ghosts_to_compute_dt = TRUE
+
+   // Weights Runge-Kutta scheme
+   RungeKuttaWeights
+   {
+      number_steps   = 5
+
+      alpha_0        = 1.0
+      alpha_1        = 0.444370493651235, 0.555629506348765
+      alpha_2        = 0.620101851488403, 0.0, 0.379898148511597
+      alpha_3        = 0.178079954393132, 0.0, 0.0, 0.821920045606868
+      alpha_4        = 0.0, 0.0, 0.517231671970585, 0.096059710526147, 0.386708617503269
+
+      beta_0         = 0.391752226571890
+      beta_1         = 0.0, 0.368410593050371
+      beta_2         = 0.0, 0.0, 0.251891774271694
+      beta_3         = 0.0, 0.0, 0.0, 0.544974750228521
+      beta_4         = 0.0, 0.0, 0.0, 0.063692468666290, 0.226007483236906
+
+      gamma_0        = 0.146811876084787
+      gamma_1        = 0.0, 0.248482909444976
+      gamma_2        = 0.0, 0.0, 0.104258830331981
+      gamma_3        = 0.0, 0.0, 0.0, 0.210746432235061
+      gamma_4        = 0.0, 0.0, 0.0, 0.063692468666290, 0.226007483236906
+   }
+}
+
+TimeRefinementIntegrator
+{
+    start_time           = 0.0e0   // Initial simulation time
+    end_time             = 5.0e0   // Final simulation time
+    grow_dt              = 1.0e0   // Growth factor for timesteps
+    max_integrator_steps = 100000  // Max number of simulation timesteps
+}
+```
+The settings for GriddingAlgorithm and TimerManager are very similar to those of tutorial 1 and are not discussed here.
+
+## Running HAMeRS
+To run the simulation with one core, first put the input file inside a directory named `tutorial_03` under `HAMeRS`. Then, execute the built `main` executable inside `build/src/exec/main` with the input file:
+```
+../build/exec/main <input filename>
+```
+To run the simulation with multiple cores, you can try `mpirun/mpiexec/srun`, depending on the MPI library used for the compilation of HAMeRS. For example, if `mpirun` is used:
+```
+mpirun -np <number of processors> ../build/src/exec/main <input filename>
+```
+

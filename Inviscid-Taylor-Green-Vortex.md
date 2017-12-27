@@ -58,7 +58,7 @@ Euler
 ```
 The settings for `Main` is very similar to those of tutorial 1 except that `dim` is set to 3 in the block.
 
-The following settings are used for CartesianGeometry:
+The following settings are used for `CartesianGeometry`:
 ```
 CartesianGeometry
 {
@@ -71,7 +71,7 @@ CartesianGeometry
     periodic_dimension = 1, 1, 1
 }
 ```
-Since uniform grid is used in this tutorial, the block ExtendedTagAndInitialize is empty and max_levels is set to 1 in PatchHierarchy:
+Since uniform grid is used in this tutorial, the block `ExtendedTagAndInitialize` is empty and max_levels is set to 1 in `PatchHierarchy`:
 ```
 PatchHierarchy
 {
@@ -92,7 +92,7 @@ PatchHierarchy
     }
 }
 ```
-The following settings are used for RungeKuttaLevelIntegrator and TimeRefinementIntegrator:
+The following settings are used for `RungeKuttaLevelIntegrator` and `TimeRefinementIntegrator`:
 ```
 RungeKuttaLevelIntegrator
 {
@@ -134,7 +134,7 @@ TimeRefinementIntegrator
     max_integrator_steps = 100000  // Max number of simulation timesteps
 }
 ```
-The settings for GriddingAlgorithm and TimerManager are very similar to those of tutorial 1 and are not discussed here.
+The settings for `GriddingAlgorithm` and `TimerManager` are very similar to those of tutorial 1 and are not discussed here.
 
 ## Running HAMeRS
 To run the simulation with one core, first put the input file inside a directory named `tutorial_03` under `HAMeRS`. Then, execute the built `main` executable inside `build/src/exec/main` with the input file:

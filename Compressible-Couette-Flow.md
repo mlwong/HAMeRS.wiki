@@ -50,7 +50,6 @@ NavierStokes
             species_R = 287.142857143
         }
 
-
         // Equation of shear viscosity provided:
         // CONSTANT, CHAPMAN_ENSKOG
         equation_of_shear_viscosity = "CONSTANT"
@@ -130,7 +129,7 @@ NavierStokes
     }
 }
 ```
-The molecular weight is arbitrarily set to 1.0 for all transport coefficients as it is not needed for mixture rules in single-species flow. Only boundary edges and nodes at the non-periodic boundary conditions are needed to be set. If non-conservative method for diffusive/viscous flux is used, `diffusive_flux_reconstructor` should be replaced by `nonconservative_diffusive_flux_divergence_operator`:
+The molecular weight is arbitrarily set to 1.0 for all transport coefficients as it is not needed for mixture rules in single-species flow. Only boundary edges and nodes at the non-periodic boundary conditions are needed to be set. If non-conservative sixth-order accurate method for diffusive/viscous flux is used, `diffusive_flux_reconstructor` should be replaced by `nonconservative_diffusive_flux_divergence_operator`:
 ```
     // Non-conservative diffusive flux divergence operator to use
     nonconservative_diffusive_flux_divergence_operator = "SIXTH_ORDER"

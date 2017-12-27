@@ -134,6 +134,8 @@ TimeRefinementIntegrator
     max_integrator_steps = 100000  // Max number of simulation timesteps
 }
 ```
+The `RungeKuttaWeights` inside `RungeKuttaLevelIntegrator` are specified to replace the default TVD-RK3 scheme with SSP-RK54 scheme.
+
 The settings for `GriddingAlgorithm` and `TimerManager` are very similar to those of tutorial 1 and are not discussed here.
 
 ## Running HAMeRS

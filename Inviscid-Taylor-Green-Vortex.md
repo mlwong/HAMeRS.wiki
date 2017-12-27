@@ -101,7 +101,7 @@ RungeKuttaLevelIntegrator
     lag_dt_computation       = FALSE
     use_ghosts_to_compute_dt = TRUE
 
-   // Weights Runge-Kutta scheme
+   // Weights of Runge-Kutta scheme
    RungeKuttaWeights
    {
       number_steps   = 5

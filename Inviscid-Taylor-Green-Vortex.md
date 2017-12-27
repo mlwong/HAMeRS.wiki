@@ -146,3 +146,8 @@ To run the simulation with multiple cores, you can try `mpirun/mpiexec/srun`, de
 mpirun -np <number of processors> ../build/src/exec/main <input filename>
 ```
 
+
+## Visualization Using VisIt
+The data can be visualized by opening `dumps.visit` inside the viz folder with VisIt. The figures below show the vorticity field at different times generated from VisIt:
+[[/images/tutorials/tutorial_03/vorticity_t_0_0.png|width=500px]]
+[[/images/tutorials/tutorial_03/vorticity_t_5_0.png|width=500px]]

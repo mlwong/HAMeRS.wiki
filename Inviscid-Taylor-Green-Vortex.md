@@ -14,7 +14,7 @@ This is a non-dimensional single-species problem of a decaying vortex named afte
 The ratio of specific heats is 5/3. The problem has a size of [0, 2π)<sup>3</sup>. This is an incompressible problem as the mean pressure is chosen to be very large.
 
 ## Initial Conditions
-The file containing the initial conditions of this problem (`TaylorGreenVortex3D.cpp`) can be found in `problems/Euler` and the initial conditions should be set up by `ln -sf <absolute path to TaylorGreenVortex3D.cpp> src/apps/Euler/EulerInitialConditions.cpp`. The code has to be re-compiled after the link to the actual initial condition file is set.
+The file containing the initial conditions of this problem (`TaylorGreenVortex3D.cpp`) can be found in `problems/Euler/initial_conditions` and the initial conditions should be set up by `ln -sf <absolute path to TaylorGreenVortex3D.cpp> src/apps/Euler/EulerInitialConditions.cpp`. The code has to be re-compiled after the link to the actual initial condition file is set.
 
 ## Input File Configurations
 The configurations of the input file are discussed in this section. Only settings of several important blocks are discussed. The first thing to choose in the input file is whether it is an Euler (inviscid) or Navier-Stokes (diffusive and viscous) application. Since our problem is inviscid, we first set the application type to be Euler:

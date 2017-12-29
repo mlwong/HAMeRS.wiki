@@ -17,7 +17,7 @@ Taking γ=1.4, μ=0.417 kg/(s·m), Pr=0.72, c<sub>p</sub>=1005.0 J/(kg·K), h=1.
 The velocity and pressure fields are initialized as those given by analytical solutions. The density field is initialized uniformly as the averaged value of the analytical solution over the entire domain. The density profile should converge to that given by the analytical solution.
 
 ## Initial Conditions
-The file containing the initial conditions of this problem (`CouetteFlow2D.cpp`) can be found in `problems/Navier-Stokes` and the initial conditions should be set up by `ln -sf <absolute path to CouetteFlow2D.cpp> src/apps/Navier-Stokes/NavierStokesInitialConditions.cpp`. The code has to be re-compiled after the link to the actual initial condition file is set.
+The file containing the initial conditions of this problem (`CouetteFlow2D.cpp`) can be found in `problems/Navier-Stokes/initial_conditions` and the initial conditions should be set up by `ln -sf <absolute path to CouetteFlow2D.cpp> src/apps/Navier-Stokes/NavierStokesInitialConditions.cpp`. The code has to be re-compiled after the link to the actual initial condition file is set.
 
 ## Input File Configurations
 The configurations of the input file are discussed in this section. Only settings of several important blocks are discussed. The first thing to choose in the input file is whether it is an Euler (inviscid) or Navier-Stokes (diffusive and viscous) application. Since our problem is viscous, we first set the application type to be Navier-Stokes:

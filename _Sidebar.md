@@ -4,3 +4,4 @@
   * [Tutorial 01: Density Wave Advection](https://github.com/mlwong/HAMeRS/wiki/Density-Wave-Advection)
   * [Tutorial 02: Compressible Couette Flow](https://github.com/mlwong/HAMeRS/wiki/Compressible-Couette-Flow)
   * [Tutorial 03: Inviscid Taylor-Green Vortex](https://github.com/mlwong/HAMeRS/wiki/Inviscid-Taylor-Green-Vortex)
+  * [Tutorial 04: Double-Mach Reflection](https://github.com/mlwong/HAMeRS/wiki/Double-Mach-Reflection)

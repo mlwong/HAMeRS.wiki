@@ -31,14 +31,12 @@ Euler
     // Number of species
     num_species = 1
 
-    // Flow model to use:
-    // SINGLE_SPECIES, FOUR_EQN_CONSERVATIVE, FIVE_EQN_ALLAIRE
+    // Flow model to use
     flow_model = "SINGLE_SPECIES"
 
     Flow_model
     {
-        // Equation of state provided:
-        // IDEAL_GAS
+        // Equation of state to use
         equation_of_state = "IDEAL_GAS"
 
         Equation_of_state_mixing_rules

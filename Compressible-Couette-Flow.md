@@ -34,14 +34,12 @@ NavierStokes
     // Number of species
     num_species = 1
 
-    // Flow model to use:
-    // SINGLE_SPECIES, FOUR_EQN_CONSERVATIVE, FIVE_EQN_ALLAIRE
+    // Flow model to use
     flow_model = "SINGLE_SPECIES"
 
     Flow_model
     {
-        // Equation of state provided:
-        // IDEAL_GAS
+        // Equation of state to use
         equation_of_state = "IDEAL_GAS"
 
         Equation_of_state_mixing_rules
@@ -50,8 +48,7 @@ NavierStokes
             species_R = 287.142857143
         }
 
-        // Equation of shear viscosity provided:
-        // CONSTANT, CHAPMAN_ENSKOG
+        // Equation of shear viscosity to use
         equation_of_shear_viscosity = "CONSTANT"
 
         Equation_of_shear_viscosity_mixing_rules
@@ -60,8 +57,7 @@ NavierStokes
             species_M = 1.0
         }
 
-        // Equation of bulk viscosity provided:
-        // CONSTANT, CRAMER
+        // Equation of bulk viscosity to use
         equation_of_bulk_viscosity = "CONSTANT"
 
         Equation_of_bulk_viscosity_mixing_rules
@@ -70,8 +66,7 @@ NavierStokes
             species_M = 1.0
         }
 
-        // Equation of thermal conductivity provided:
-        // PRANDTL
+        // Equation of thermal conductivity to use
         equation_of_thermal_conductivity = "PRANDTL"
 
         Equation_of_thermal_conductivity_mixing_rules

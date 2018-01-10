@@ -118,6 +118,88 @@ Euler
     }
 }
 ```
+Dirichlet boundary conditions are specified for the left boundary. The values of the primitive variables at the left boundary are set. Constant extrapolation is used for ghost cells at the right boundary. The boundary conditions of the lower and upper boundaries are set to `"REFLECT"` arbitrarily since the actual boundary conditions are replaced by the special boundary conditions. 
+
+The settings for `Main` is very similar to those of tutorial 1 and are not discussed.
+
+The following settings are used for `CartesianGeometry`:
+```
+CartesianGeometry
+{
+    // Lower and upper indices of computational domain
+    domain_boxes = [(0, 0), (239, 59)]
+    x_lo         = 0.0, 0.0 // Lower end of computational domain
+    x_up         = 4.0, 1.0 // Upper end of computational domain
+
+    // Periodic dimension. A non-zero value indicates that the direction is periodic
+    periodic_dimension = 0, 0
+}
+```
+The following settings are used for `ExtendedTagAndInitialize`:
+```
+ExtendedTagAndInitialize
+{
+    // Tagging method for refinement to use
+    tagging_method = "GRADIENT_DETECTOR"
+}
+```
+The parameters of adaptive mesh refinement are set in `PatcHierarchy`. In this tutorial, the maximum number of mesh levels is set to 3 and all levels have the same refinement ratio to coarser levels.
+```
+PatchHierarchy
+{
+    // Maximum number of levels in hierarchy
+    max_levels = 3
+
+    ratio_to_coarser
+    {
+        // Vector ratio to next coarser level
+        level_1 = 2, 2 // all finer levels will use same values as level_1...
+    }
+
+    largest_patch_size
+    {
+        level_0 =  1000, 1000 // all finer levels will use same values as level_0...
+    }
+
+    smallest_patch_size
+    {
+       level_0 =  4, 4 // all finer levels will use same values as level_0...
+    }
+}
+```
+The following settings are used for `RungeKuttaLevelIntegrator` and `TimeRefinementIntegrator`:
+```
+RungeKuttaLevelIntegrator
+{
+    cfl                      = 0.4e0 // Max cfl factor used in problem
+    cfl_init                 = 0.4e0 // Initial cfl factor
+    lag_dt_computation       = FALSE
+    use_ghosts_to_compute_dt = TRUE
+}
+
+TimeRefinementIntegrator
+{
+    start_time           = 0.0e0  // Initial simulation time
+    end_time             = 2.0e-1 // Final simulation time
+    grow_dt              = 1.0e0  // Growth factor for timesteps
+    max_integrator_steps = 10000  // Max number of simulation timesteps
+    tag_buffer           = 2      // array of integer values (one for each level that
+                                  // may be refined representing the number of cells
+                                  // by which tagged cells are buffered)
+}
+```
+The `tag_buffer` inside `TimeRefinementIntegrator` represents the number of cells by which tagged cells are buffered before clustering into boxes.
+
+## Running HAMeRS
+To run the simulation with one core, first put the input file inside a directory named `tutorial_04` under `HAMeRS`. Then, execute the built `main` executable inside `build/src/exec/main` with the input file:
+```
+../build/exec/main <input filename>
+```
+To run the simulation with multiple cores, you can try `mpirun/mpiexec/srun`, depending on the MPI library used for the compilation of HAMeRS. For example, if `mpirun` is used:
+```
+mpirun -np <number of processors> ../build/src/exec/main <input filename>
+```
 
 
-
+## Visualization Using VisIt
+The data can be visualized by opening `dumps.visit` inside the viz folder with VisIt.

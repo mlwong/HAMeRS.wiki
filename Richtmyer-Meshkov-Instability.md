@@ -192,7 +192,7 @@ NavierStokes
     }
 }
 ```
-One can also try to use constant mass diffusivities and viscosities by setting the mixing rules in `Flow_model` as:
+Since the conservative four-equation model for multi-species flow is used, `flow_model` is set to `"FOUR_EQN_CONSERVATIVE"`. One can also try to use constant mass diffusivities and viscosities by setting the mixing rules in `Flow_model` as:
 ```
         ...
 

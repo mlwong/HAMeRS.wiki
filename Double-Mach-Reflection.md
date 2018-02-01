@@ -183,7 +183,7 @@ TimeRefinementIntegrator
     end_time             = 2.0e-1 // Final simulation time
     grow_dt              = 1.0e0  // Growth factor for timesteps
     max_integrator_steps = 10000  // Max number of simulation timesteps
-    tag_buffer           = 2      // array of integer values (one for each level that
+    tag_buffer           = 2, 2   // array of integer values (one for each level that
                                   // may be refined representing the number of cells
                                   // by which tagged cells are buffered)
 }

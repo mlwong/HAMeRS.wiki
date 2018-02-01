@@ -284,12 +284,12 @@ PatchHierarchy
 
     largest_patch_size
     {
-        level_0 =  1000, 1000 // all finer levels will use same values as level_0...
+        level_0 = 1000, 1000 // all finer levels will use same values as level_0...
     }
 
     smallest_patch_size
     {
-       level_0 =  4, 4 // all finer levels will use same values as level_0...
+       level_0 = 4, 4 // all finer levels will use same values as level_0...
     }
 }
 ```

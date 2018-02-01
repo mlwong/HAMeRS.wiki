@@ -9,7 +9,27 @@ In this tutorial, the setup of inviscid and viscous simulations of Richtmyer-Mes
 * Different models for mass diffusivity and viscosity
 
 ## Problem Description
-Richtmyer-Meshkov instability (RMI) is a hydrodynamic instability that appears when a shock wave passes through a material interface between fluids of different densities. The instability is initiated from the misalignment in the pressure and density gradients across the shock wave and material interface.
+Richtmyer-Meshkov instability (RMI) is a hydrodynamic instability that appears when a shock wave passes through a material interface between fluids of different densities. The instability is initiated from the misalignment in the pressure and density gradients across the shock wave and material interface. This tutorial is a single-mode Richtmyer-Meshkov instability problem with domain size [0, 16λ] x [0, λ). The initial conditions of the problem is given by the following table:
+
+|                      | Pre-shock air | Post-shock air | Post-shock SF<sub>6</sub> |
+|:-------------:       |:-------------:| :-------------:|:-------------:            |
+| ρ (kg/m<sup>3</sup>) | 1.145598      | 1.616874       | 5.972856                  |
+| p (Pa)               | 101325        | 164859         | 101325                    |
+| T (K)                | 298           | 343.53         | 298                       |
+| u (m/s)              | 436.201332    | 309.060123     | 436.201332                |
+| v (m/s)              | 0             | 0              | 0                         |
+
+The initial perturbed interface is located at
+<p align="center">
+  <img src="https://latex.codecogs.com/gif.latex?%5Cfrac%7Bx%7D%7B%5Clambda%7D%20%3D%200.4%20-%200.1%20%5Csin%7B%5Cleft%28%202%5Cpi%20%5Cleft%28%20%5Cfrac%7By%7D%7B%5Clambda%7D%20&plus;%200.25%20%5Cright%29%20%5Cright%29%7D">
+</p>
+
+The initial material interface has a smooth profile and is given by:
+<p align="center">
+  <img src="https://latex.codecogs.com/gif.latex?%5Cbegin%7Baligned%7D%20f_%7Bsm%7D%20%26%3D%20%5Cfrac%7B1%7D%7B2%7D%281%20&plus;%20erf%28%5Cfrac%7B%5CDelta%20D%7D%7B%5Cepsilon_i%7D%29%29%20%5C%5C%20v%20%26%3D%20v_%7BL%7D%281%20-%20f_%7Bsm%7D%29%20&plus;%20v_%7BR%7D%20f_%7Bsm%7D%20%5C%5C%20%5Cend%7Baligned%7D">
+</p>
+
+where v are any primitive variables near the initial interface and erf() is the error function. Subscripts L and R denote the left and right interface conditions. ΔD is the distance from the initial perturbed material interface. This problem is periodic in the vertical direction. Both left and right boundary conditions are extrapolated from interior solutions. We have chosen λ=1mm and ε<sub>i</sub>=0.006/128mm.
 
 ## Initial Conditions
 There are two separate initial condition files for the inviscid and viscous versions of this problem.
@@ -163,11 +183,101 @@ NavierStokes
         {
             Jameson_gradient_variables = "PRESSURE"
 
-            Jameson_gradient_tol = 0.003
+            Jameson_gradient_tol = 0.002
         }
     }
 }
 ```
+The settings for Main is very similar to those of tutorial 1 and are not discussed.
 
+The following settings are used for `CartesianGeometry`:
+```
+CartesianGeometry
+{
+    // Lower and upper indices of computational domain
+    domain_boxes = [(0, 0), (511, 31)]
+    x_lo         = 0.0, 0.0     // Lower end of computational domain
+    x_up         = 0.016, 0.001 // Upper end of computational domain
 
+    // Periodic dimension. A non-zero value indicates that the direction is periodic
+    periodic_dimension = 0, 1
+}
+```
+The following settings are used for `ExtendedTagAndInitialize` to use both value and gradient sensor to tag cells for refinement:
+```
+ExtendedTagAndInitialize
+{
+    at_0
+    {
+        cycle = 0
+        // First tagging method for refinement to use
+        tag_0
+        {
+            tagging_method = "VALUE_DETECTOR"
+        }
+        // Second tagging method for refinement to use
+        tag_1
+        {
+            tagging_method = "GRADIENT_DETECTOR"
+        }
+    }
+}
+```
+The parameters of adaptive mesh refinement are set in `PatcHierarchy`. In this tutorial, the maximum number of mesh levels is set to 3 and all levels have the same refinement ratio to coarser levels.
+```
+PatchHierarchy
+{
+    // Maximum number of levels in hierarchy
+    max_levels = 3
 
+    ratio_to_coarser
+    {
+        // Vector ratio to next coarser level
+        level_1 = 2, 2 // all finer levels will use same values as level_1...
+    }
+
+    largest_patch_size
+    {
+        level_0 =  1000, 1000 // all finer levels will use same values as level_0...
+    }
+
+    smallest_patch_size
+    {
+       level_0 =  4, 4 // all finer levels will use same values as level_0...
+    }
+}
+```
+The following settings are used for `RungeKuttaLevelIntegrator` and `TimeRefinementIntegrator`:
+```
+RungeKuttaLevelIntegrator
+{
+    cfl                      = 0.5e0 // Max cfl factor used in problem
+    cfl_init                 = 0.5e0 // Initial cfl factor
+    lag_dt_computation       = FALSE
+    use_ghosts_to_compute_dt = TRUE
+}
+
+TimeRefinementIntegrator
+{
+    start_time           = 0.0e0  // Initial simulation time
+    end_time             = 4.0e-5 // Final simulation time
+    grow_dt              = 1.0e0  // Growth factor for timesteps
+    max_integrator_steps = 10000  // Max number of simulation timesteps
+    tag_buffer           = 2, 2   // array of integer values (one for each level that
+                                  // may be refined representing the number of cells
+                                  // by which tagged cells are buffered)
+}
+```
+
+## Running HAMeRS
+To run the simulation with one core, first put the input file inside a directory named `tutorial_05` under `HAMeRS`. Then, execute the built `main` executable inside `build/src/exec/main` with the input file:
+```
+../build/exec/main <input filename>
+```
+To run the simulation with multiple cores, you can try `mpirun/mpiexec/srun`, depending on the MPI library used for the compilation of HAMeRS. For example, if `mpirun` is used:
+```
+mpirun -np <number of processors> ../build/src/exec/main <input filename>
+```
+
+## Visualization Using VisIt
+The data can be visualized by opening `dumps.visit` inside the viz folder with VisIt.

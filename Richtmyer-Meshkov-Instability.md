@@ -332,14 +332,14 @@ mpirun -np <number of processors> ../build/src/exec/main <input filename>
 ## Visualization Using VisIt
 The data can be visualized by opening `dumps.visit` inside the viz folder with VisIt.
 
-The density field of inviscid simulation at t=4e-5ms:
+The density field of inviscid simulation at t=4e-5s:
 
 [[/images/tutorials/tutorial_05/density_inviscid.png|width=600px]]
 
-The density field of viscous simulation with physical diffusivity/viscosity models at t=4e-5ms:
+The density field of viscous simulation with physical diffusivity/viscosity models at t=4e-5s:
 
 [[/images/tutorials/tutorial_05/density_viscous.png|width=600px]]
 
-The density field of viscous simulation with constant diffusivity/viscosity at t=4e-5ms:
+The density field of viscous simulation with constant diffusivity/viscosity at t=4e-5s:
 
 [[/images/tutorials/tutorial_05/density_viscous_constant.png|width=600px]]

@@ -31,6 +31,9 @@ The initial material interface has a smooth profile and is given by:
 
 where v are any primitive variables near the initial interface and erf() is the error function. Subscripts L and R denote the left and right interface conditions. ΔD is the distance from the initial perturbed material interface. This problem is periodic in the vertical direction. Both left and right boundary conditions are extrapolated from interior solutions. We have chosen λ=1mm and ε<sub>i</sub>=0.006/128mm.
 
+The figure below shows the initial configuration of the problem:
+[[/images/tutorials/tutorial_05/RMI_IC.png|width=800px]]
+
 ## Initial Conditions
 There are two separate initial condition files for the inviscid and viscous versions of this problem.
 The file containing the initial conditions of the inviscid version of this problem (`RichtmyerMeshkovInstability2D.cpp`) can be found in `problems/Euler/initial_conditions` and the initial conditions should be set up by `ln -sf <absolute path to DoubleMachReflection2D.cpp> src/apps/Euler/ 	RichtmyerMeshkovInstability2D.cpp`. The file containing the initial conditions of the viscous version of this problem (`RichtmyerMeshkovInstability2D.cpp`) can be found in `problems/Navier-Stokes/initial_conditions`.
@@ -327,3 +330,12 @@ mpirun -np <number of processors> ../build/src/exec/main <input filename>
 
 ## Visualization Using VisIt
 The data can be visualized by opening `dumps.visit` inside the viz folder with VisIt.
+
+The density field of inviscid simulation at t=4e-5ms:
+[[/images/tutorials/tutorial_05/density_inviscid.png|width=800px]]
+
+The density field of viscous simulation with physical diffusivity/viscosity models at t=4e-5ms:
+[[/images/tutorials/tutorial_05/density_viscous.png|width=800px]]
+
+The density field of viscous simulation with constant diffusivity/viscosity at t=4e-5ms:
+[[/images/tutorials/tutorial_05/density_viscous_constant.png|width=800px]]

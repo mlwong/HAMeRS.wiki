@@ -188,6 +188,52 @@ NavierStokes
     }
 }
 ```
+One can also try to use constant mass diffusivities and viscosities by setting the mixing rules in `Flow_model` as:
+```
+        ...
+
+        // Equation of mass diffusivity to use
+        equation_of_mass_diffusivity = "CONSTANT"
+
+        Equation_of_mass_diffusivity_mixing_rules
+        {
+            species_D = 9.76e-6, 9.76e-6
+        }
+
+        // Equation of shear viscosity to use
+        equation_of_shear_viscosity = "CONSTANT"
+
+        Equation_of_shear_viscosity_mixing_rules
+        {
+            species_mu = 1.53e-5, 1.81e-5
+            species_M  = 146.055, 28.0135
+        }
+
+        // Equation of bulk viscosity to use
+        equation_of_bulk_viscosity = "CONSTANT"
+
+        Equation_of_bulk_viscosity_mixing_rules
+        {
+            species_mu_v = 0.0, 0.0
+            species_M    = 146.055, 28.0135
+        }
+
+        // Equation of thermal conductivity to use
+        equation_of_thermal_conductivity = "PRANDTL"
+
+        Equation_of_thermal_conductivity_mixing_rules
+        {
+            species_c_p = 668.286, 1040.50
+            species_Pr  = 0.79, 0.71
+            species_mu  = 1.53-e5, 1.81e-5
+            species_M   = 146.055, 28.0135
+
+            equation_of_shear_viscosity = "CONSTANT"
+        }
+
+        ...
+```
+
 The settings for Main is very similar to those of tutorial 1 and are not discussed.
 
 The following settings are used for `CartesianGeometry`:

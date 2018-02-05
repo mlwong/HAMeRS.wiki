@@ -330,7 +330,7 @@ mpirun -np <number of processors> ../build/src/exec/main <input filename>
 ```
 
 ## Visualization Using VisIt
-The data can be visualized by opening `dumps.visit` inside the viz folder with VisIt.
+The data can be visualized by opening `dumps.visit` inside the viz folders with VisIt.
 
 The density field of inviscid simulation at t=4e-5s:
 

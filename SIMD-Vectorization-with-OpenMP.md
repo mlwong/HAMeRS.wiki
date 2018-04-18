@@ -1,1 +1,1 @@
-The code is fully vectorized with the OpenMP SIMD construct. To turn on the SIMD vectorization for speed-up, you will need to add the flag `-DHAMERS_ENABLE_SIMD=ON` when the `cmake` command is executed. The SIMD vectorization is turned off by default.
+The code is fully vectorized with the OpenMP SIMD construct. To turn on the SIMD vectorization for speed-up, you will need to add the flag `-DHAMERS_ENABLE_SIMD=ON` when the `cmake` command is executed. The SIMD vectorization is turned off by default. The SIMD construct is also ignored in debug mode since OpenMP is not used.

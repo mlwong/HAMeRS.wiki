@@ -1,6 +1,7 @@
 * User Guide
   * [Installation of SAMRAI](https://github.com/mlwong/HAMeRS/wiki/Installation-of-SAMRAI)
   * [Selection of Compilers](https://github.com/mlwong/HAMeRS/wiki/Selection-of-Compilers)
+  * [SIMD Vectorization with OpenMP](https://github.com/mlwong/HAMeRS/wiki/SIMD-Vectorization-with-OpenMP)
 * Tutorials
   * [Tutorial 01: Density Wave Advection](https://github.com/mlwong/HAMeRS/wiki/Density-Wave-Advection)
   * [Tutorial 02: Compressible Couette Flow](https://github.com/mlwong/HAMeRS/wiki/Compressible-Couette-Flow)

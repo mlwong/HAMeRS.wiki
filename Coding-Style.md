@@ -1,5 +1,5 @@
 ### Programming language
-We use C++ with the C++11 standard as the programming language for the core modules.
+We use C++ with the C++11 standard as the programming language for the code.
 
 ### Naming convection
 It is recommended to use:

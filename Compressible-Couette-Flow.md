@@ -85,6 +85,8 @@ NavierStokes
 
     Convective_flux_reconstructor{}
 
+    use_conservative_form_diffusive_flux = TRUE
+
     // Diffusive flux reconstructor to use
     diffusive_flux_reconstructor = "SIXTH_ORDER"
 
@@ -124,12 +126,18 @@ NavierStokes
     }
 }
 ```
-The molecular weight is arbitrarily set to 1.0 for all transport coefficients as it is not needed for mixture rules in single-species flow. Only boundary edges and nodes at the non-periodic boundary conditions are needed to be set. If non-conservative sixth-order accurate method for diffusive/viscous flux is used, `diffusive_flux_reconstructor` should be replaced by `nonconservative_diffusive_flux_divergence_operator`:
+The molecular weight is arbitrarily set to 1.0 for all transport coefficients as it is not needed for mixture rules in single-species flow. Only boundary edges and nodes at the non-periodic boundary conditions are needed to be set. If non-conservative sixth-order accurate method for diffusive/viscous flux is used, `use_conservative_form_diffusive_flux` should be set to FALSE and `diffusive_flux_reconstructor` should be replaced by `nonconservative_diffusive_flux_divergence_operator`:
 ```
+    ...
+
+    use_conservative_form_diffusive_flux = FALSE
+
     // Non-conservative diffusive flux divergence operator to use
     nonconservative_diffusive_flux_divergence_operator = "SIXTH_ORDER"
 
     Nonconservative_diffusive_flux_divergence_operator{}
+
+    ...
 ```
 The following settings are used for `CartesianGeometry`:
 ```

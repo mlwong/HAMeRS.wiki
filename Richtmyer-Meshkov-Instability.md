@@ -131,6 +131,8 @@ NavierStokes
 
     Convective_flux_reconstructor{}
 
+    use_conservative_form_diffusive_flux = TRUE
+
     // Diffusive flux reconstructor to use
     diffusive_flux_reconstructor = "SIXTH_ORDER"
 

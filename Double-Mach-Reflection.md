@@ -171,8 +171,8 @@ The following settings are used for `RungeKuttaLevelIntegrator` and `TimeRefinem
 ```
 RungeKuttaLevelIntegrator
 {
-    cfl                      = 0.5e0 // Max cfl factor used in problem
-    cfl_init                 = 0.5e0 // Initial cfl factor
+    cfl                      = 0.4e0 // Max cfl factor used in problem
+    cfl_init                 = 0.4e0 // Initial cfl factor
     lag_dt_computation       = FALSE
     use_ghosts_to_compute_dt = TRUE
 }

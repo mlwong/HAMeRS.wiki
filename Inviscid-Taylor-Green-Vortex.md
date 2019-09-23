@@ -81,12 +81,12 @@ PatchHierarchy
 
     largest_patch_size
     {
-        level_0 =  1000, 1000, 1000
+        level_0 = 1000, 1000, 1000
     }
 
     smallest_patch_size
     {
-       level_0 =  4, 4, 4
+       level_0 = 4, 4, 4
     }
 }
 ```

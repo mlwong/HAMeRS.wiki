@@ -94,8 +94,8 @@ Main
     // Number of processors which write to each viz file
     visit_number_procs_per_file = 1
 
-    // restart dump parameters
-    // frequency at which to dump restart output
+    // Restart dump parameters
+    // Frequency at which to dump restart output
     // (-1 to be as same as viz_dump_interval, 0 to turn off)
     restart_interval = -1
 }
@@ -135,12 +135,12 @@ PatchHierarchy
 
     largest_patch_size
     {
-        level_0 =  1000, 1000
+        level_0 = 1000, 1000
     }
 
     smallest_patch_size
     {
-       level_0 =  4, 4
+       level_0 = 4, 4
     }
 }
 ```

@@ -183,3 +183,17 @@ TimeRefinementIntegrator
 }
 ```
 
+## Running HAMeRS
+To run the simulation with one core, first put the input file inside a directory named `tutorial_06` under `HAMeRS`. Then, execute the built `main` executable inside `build/src/exec/main` with the input file:
+```
+../build/exec/main <input filename>
+```
+To run the simulation with multiple cores, you can try `mpirun/mpiexec/srun`, depending on the MPI library used for the compilation of HAMeRS. For example, if `mpirun` is used:
+```
+mpirun -np <number of processors> ../build/src/exec/main <input filename>
+```
+
+
+## Visualization Using VisIt
+The data can be visualized by opening `dumps.visit` inside the viz folder with VisIt.The figure below shows the density field and refined regions at the end of simulation generated from VisIt. The black and red boxes show the second and third levels of meshes respectively:
+[[/images/tutorials/tutorial_06/density_t_final.png|width=800px]]

@@ -195,5 +195,5 @@ mpirun -np <number of processors> ../build/src/exec/main <input filename>
 
 
 ## Visualization Using VisIt
-The data can be visualized by opening `dumps.visit` inside the viz folder with VisIt.The figure below shows the density field and refined regions at the end of simulation generated from VisIt. The black and red boxes show the second and third levels of meshes respectively:
+The data can be visualized by opening `dumps.visit` inside the viz folder with VisIt.The figure below shows the density field:
 [[/images/tutorials/tutorial_06/density_t_final.png|width=200px]]

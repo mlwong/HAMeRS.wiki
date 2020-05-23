@@ -143,7 +143,7 @@ ExtendedTagAndInitialize
     tagging_method = "GRADIENT_DETECTOR"
 }
 ```
-The parameters of adaptive mesh refinement are set in `PatcHierarchy`. In this tutorial, the maximum number of mesh levels is set to 3 and all levels have the same refinement ratio to coarser levels.
+The parameters of adaptive mesh refinement are set in `PatchHierarchy`. In this tutorial, the maximum number of mesh levels is set to 3 and all levels have the same refinement ratio to coarser levels.
 ```
 PatchHierarchy
 {

@@ -11,3 +11,4 @@
   * [Tutorial 03: Inviscid Taylor-Green Vortex](https://github.com/mlwong/HAMeRS/wiki/Inviscid-Taylor-Green-Vortex)
   * [Tutorial 04: Double-Mach Reflection](https://github.com/mlwong/HAMeRS/wiki/Double-Mach-Reflection)
   * [Tutorial 05: Richtmyer-Meshkov Instability](https://github.com/mlwong/HAMeRS/wiki/Richtmyer-Meshkov-Instability)
+  * [Tutorial 06: Rayleigh-Taylor Instability](https://github.com/mlwong/HAMeRS/wiki/Rayleigh-Taylor-Instability)

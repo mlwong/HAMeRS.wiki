@@ -29,8 +29,6 @@ Currently, following features have been implemented:
 
 [![SF6-Air](https://img.youtube.com/vi/dyeeXRf50Jc/0.jpg)](https://www.youtube.com/watch?v=dyeeXRf50Jc)
 
-<iframe allowfullscreen="" frameborder="0" height="480px" src="https://www.youtube.com/embed/dyeeXRf50Jc" width="480px"></iframe>
-
 ### Another animation of shock-bubble interaction simulation using HAMeRS
 
 [![SF6-Air](https://img.youtube.com/vi/HD-akSCD0uo/0.jpg)](https://www.youtube.com/watch?v=HD-akSCD0uo)

@@ -17,6 +17,8 @@ Currently, following features have been implemented:
 
 - Multi-time stepping with Runge-Kutta schemes
 
+- Characteristic non-reflecting boundary conditions
+
 ### Component graph of HAMeRS:
 
 <img src="https://web.stanford.edu/group/fpal-lele/figures/tools/HAMeRS_framework.png"

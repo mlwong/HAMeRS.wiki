@@ -41,14 +41,14 @@ gmake install
 ## Compilation of SAMRAI on Knights Landing (KNL) Clusters
 To compile SAMRAI on the KNL cluster, it's better to also set the architecture flags. What we only need to do is to change the configuration step with additional flags:
 ```
-sh ../SAMRAI/configure --prefix=$SAMRAI_ROOT --enable-opt --with-CXX=mpicxx --with-CC=mpicc --with-F77=mpif77 \
+sh ../SAMRAI/configure --prefix=$SAMRAI_ROOT --enable-opt --with-CXX=mpiicpc --with-CC=mpiicc --with-F77=mpiifort \
   --with-boost=$BOOST_ROOT --with-hdf5=$HDF5_ROOT CFLAGS='-xCORE-AVX2 -axCORE-AVX512,MIC-AVX512' \
   CPPFLAGS='-xCORE-AVX2 -axCORE-AVX512,MIC-AVX512'
 ```
 
 For version of SAMRAI that uses CMake, please consider to use the follow command:
 ```
-cmake .. -DCMAKE_INSTALL_PREFIX=$SAMRAI_ROOT -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_C_COMPILER=mpicc \
-  -DCMAKE_Fortran_COMPILER=mpif77 -DCMAKE_C_FLAGS='-xCORE-AVX2 -axCORE-AVX512,MIC-AVX512' \
+cmake .. -DCMAKE_INSTALL_PREFIX=$SAMRAI_ROOT -DCMAKE_CXX_COMPILER=mpiicpc -DCMAKE_C_COMPILER=mpiicc \
+  -DCMAKE_Fortran_COMPILER=mpiifort -DCMAKE_C_FLAGS='-xCORE-AVX2 -axCORE-AVX512,MIC-AVX512' \
   -DCMAKE_CXX_FLAGS='-xCORE-AVX2 -axCORE-AVX512,MIC-AVX512'
 ```

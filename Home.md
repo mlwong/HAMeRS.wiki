@@ -21,7 +21,7 @@ Currently, following features have been implemented:
 
 ### Component graph of HAMeRS:
 
-<img src="https://web.stanford.edu/group/fpal-lele/figures/tools/HAMeRS_framework.png"
+<img src="/images/HAMeRS_framework.png"
      alt="Framework of HAMeRS"
      style="float: left; margin-right: 10px;"
      width="80%"

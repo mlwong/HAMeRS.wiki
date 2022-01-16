@@ -21,7 +21,7 @@ Currently, following features have been implemented:
 
 ### Component graph of HAMeRS:
 
-[[/images/HAMeRS_framework.png|width=500px]]
+[[/images/HAMeRS_framework.png|width=800px]]
 
 ### 4.5 billion grid cells SF6-Air Richtmyer-Meshkov instability simulation
 

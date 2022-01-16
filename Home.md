@@ -43,8 +43,6 @@ Wong, M. L., & Lele, S. K. (2017). High-order localized dissipation weighted com
 
 Huang, D. Z., Wong, M. L., Lele, S. K., & Farhat, C. (2021). Homogenized Flux-Body Force Treatment of Compressible Viscous Porous Wall Boundary Conditions. AIAA Journal, 1-15. [[full text](https://doi.org/10.2514/1.J059945)]
 
-Aslangil, D., & Wong, M. L. (2022). Study of iso-thermal stratification strength on 2D multi-mode compressible Rayleigh-Taylor instability. In AIAA SCITECH 2022 Forum (p. 0456). [[full text](https://doi.org/10.2514/6.2022-0456)]
-
 ### Posters:
 
 Wong, M. L., Livescu, D., & Lele, S. K. (2018). Adaptive Mesh Refinement Simulations of Richtmyer-Meshkov Instability with Re-Shock. In Thermal & Fluid Sciences Affiliates and Sponsors Conference 2018. [[poster](https://web.stanford.edu/group/fpal-lele/figures/tools/TFSA_Poster_2018.pdf)]
@@ -57,4 +55,4 @@ Wong, M. L., & Lele, S. K. (2016). Multiresolution Feature Detection in Adaptive
 
 Wong, M. L., & Lele, S. K. (2016). Improved weighted compact nonlinear scheme for flows with shocks and material interfaces: algorithm and assessment. In 54th AIAA Aerospace Sciences Meeting. [[full text](https://arc.aiaa.org/doi/pdf/10.2514/6.2016-1807)]
 
-
+Aslangil, D., & Wong, M. L. (2022). Study of iso-thermal stratification strength on 2D multi-mode compressible Rayleigh-Taylor instability. In AIAA SCITECH 2022 Forum (p. 0456). [[full text](https://doi.org/10.2514/6.2022-0456)]

@@ -21,25 +21,29 @@ Currently, following features have been implemented:
 
 ### Component graph of HAMeRS:
 
-<img src="/images/HAMeRS_framework.png"
-     alt="Framework of HAMeRS"
-     style="float: left; margin-right: 10px;"
-     width="80%"
-     width="80%" />
+[[/images/HAMeRS_framework.png|width=500px]]
 
-### Animation of SF6-Air Richtmyer-Meshkov instability simulation using HAMeRS with 10,008 CPU cores
+### 4.5 billion grid cells SF6-Air Richtmyer-Meshkov instability simulation
 
-[![SF6-Air](https://img.youtube.com/vi/dyeeXRf50Jc/0.jpg)](https://www.youtube.com/watch?v=dyeeXRf50Jc)
+[[/images/examples/RMI_3D_Trinity.png|width=500px]]
 
 ### Another animation of shock-bubble interaction simulation using HAMeRS
 
 [![SF6-Air](https://img.youtube.com/vi/HD-akSCD0uo/0.jpg)](https://www.youtube.com/watch?v=HD-akSCD0uo)
+
+### Compressible 2D Rayleigh-Taylor instability simulation
+
+[[/images/examples/RTI_2D_M06.png|width=500px]]
 
 ### Journal Articles:
 
 Wong, M. L., Livescu, D., & Lele, S. K. (2019). High-resolution Navier-Stokes simulations of Richtmyer-Meshkov instability with reshock. Physical Review Fluids, 4(10), 104609. [[full text](https://doi.org/10.1103/PhysRevFluids.4.104609)]
 
 Wong, M. L., & Lele, S. K. (2017). High-order localized dissipation weighted compact nonlinear scheme for shock-and interface-capturing in compressible flows. Journal of Computational Physics, 339, 179-209. [[full text](https://doi.org/10.1016/j.jcp.2017.03.008)]
+
+Huang, D. Z., Wong, M. L., Lele, S. K., & Farhat, C. (2021). Homogenized Flux-Body Force Treatment of Compressible Viscous Porous Wall Boundary Conditions. AIAA Journal, 1-15. [[full text](https://doi.org/10.2514/1.J059945)]
+
+Aslangil, D., & Wong, M. L. (2022). Study of iso-thermal stratification strength on 2D multi-mode compressible Rayleigh-Taylor instability. In AIAA SCITECH 2022 Forum (p. 0456). [[full text](https://doi.org/10.2514/6.2022-0456)]
 
 ### Posters:
 
@@ -53,5 +57,4 @@ Wong, M. L., & Lele, S. K. (2016). Multiresolution Feature Detection in Adaptive
 
 Wong, M. L., & Lele, S. K. (2016). Improved weighted compact nonlinear scheme for flows with shocks and material interfaces: algorithm and assessment. In 54th AIAA Aerospace Sciences Meeting. [[full text](https://arc.aiaa.org/doi/pdf/10.2514/6.2016-1807)]
 
-### Other Articles:
-Huang, D. Z., Wong, M. L., Lele, S. K., & Farhat, C. (2019). A Homogenized Flux-Body Force Approach for Modeling Porous Wall Boundary Conditions in Compressible Viscous Flows. arXiv preprint arXiv:1907.09632. [[full text](https://arxiv.org/pdf/1907.09632.pdf)]
+

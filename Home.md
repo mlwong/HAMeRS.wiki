@@ -37,11 +37,13 @@ Currently, following features have been implemented:
 
 ### Journal Articles:
 
+Wong, M. L., Baltzer, J. R., Livescu, D., & Lele, S. K. (2022). Analysis of second moments and their budgets for Richtmyer-Meshkov instability and variable-density turbulence induced by reshock. Physical Review Fluids, 7(4), 044602. [[full text](https://doi.org/10.1103/PhysRevFluids.7.044602)]
+
+Huang, D. Z., Wong, M. L., Lele, S. K., & Farhat, C. (2021). Homogenized Flux-Body Force Treatment of Compressible Viscous Porous Wall Boundary Conditions. AIAA Journal, 1-15. [[full text](https://doi.org/10.2514/1.J059945)]
+
 Wong, M. L., Livescu, D., & Lele, S. K. (2019). High-resolution Navier-Stokes simulations of Richtmyer-Meshkov instability with reshock. Physical Review Fluids, 4(10), 104609. [[full text](https://doi.org/10.1103/PhysRevFluids.4.104609)]
 
 Wong, M. L., & Lele, S. K. (2017). High-order localized dissipation weighted compact nonlinear scheme for shock-and interface-capturing in compressible flows. Journal of Computational Physics, 339, 179-209. [[full text](https://doi.org/10.1016/j.jcp.2017.03.008)]
-
-Huang, D. Z., Wong, M. L., Lele, S. K., & Farhat, C. (2021). Homogenized Flux-Body Force Treatment of Compressible Viscous Porous Wall Boundary Conditions. AIAA Journal, 1-15. [[full text](https://doi.org/10.2514/1.J059945)]
 
 ### Posters:
 

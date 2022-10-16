@@ -175,7 +175,7 @@ mpirun -np <number of processors> ../build/src/exec/main <input filename>
 
 ## Results and Visualization
 
-These are the time histories of the kinetic energy with `diffusive_flux_reconstructor` equal `MIDPOINT_SECOND_ORDER`, `MIDPOINT_FOURTH_ORDER`, and `MIDPOINT_SIXTH_ORDER` respectively:
+These are the time histories of the kinetic energy with `diffusive_flux_reconstructor` equal "MIDPOINT_SECOND_ORDER", "MIDPOINT_FOURTH_ORDER", and "MIDPOINT_SIXTH_ORDER" respectively:
 
 [[/images/tutorials/tutorial_07/KE_time_history.png|width=500px]]
 

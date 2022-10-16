@@ -2,11 +2,17 @@
 
 ## Tutorial Goal
 In this tutorial, the setup of a statistically stationary turbulent simulation in a three-dimensional domain is demonstrated. This is a viscous, single-species problem with subgrid-scale stress and heat flux. The following capabilities of HAMeRS will be shown:
-* Kinetic-energy-preserving scheme with 13-point dispersion-relation preserving finite differencing
+* Kinetic-energy-preserving scheme with 13-point fourth order accurate dispersion-relation-preserving finite differencing
 * Subgrid-scale model with midpoint diffusive/viscous flux reconstructor
 * Special source term for forcing with the use of monitoring statistics
 
 The linear forcing is used for the turbulent kinetic energy production and the Vreman's subgrid-scale viscosity is used for the turbulent kinetic energy dissipation. The ratio of specific heats is 5/3. The problem has a size of [0, 2π)<sup>3</sup>. This is an incompressible problem as the mean pressure is chosen to be very large.
+
+The kinetic-energy-preserving scheme follows:
+> Pirozzoli, Sergio. "Generalized conservative approximations of split convective derivative operators." Journal of Computational Physics 229.19 (2010): 7180-7190.
+
+And the 13-point fourth order accurate dispersion-relation-preserving finite difference scheme follows:
+> Bogey, Christophe, and Christophe Bailly. "A family of low dispersive and low dissipative explicit schemes for flow and noise computations." Journal of Computational physics 194.1 (2004): 194-214.
 
 ## Initial Conditions
 The file containing the initial conditions of this problem (`HomogeneousIsotropicTurbulence3D.cpp`) can be found in `problems/Navier-Stokes/initial_conditions` and the initial conditions should be set up by `ln -sf <absolute path to HomogeneousIsotropicTurbulence3D.cpp> src/apps/Navier-Stokes/NavierStokesInitialConditions.cpp`. The code has to be re-compiled after the link to the actual initial condition file is set.
@@ -115,6 +121,14 @@ NavierStokes
 }
 ```
 It can be seen that in the `Flow_model` section, a `use_subgrid_scale_model` is set to `TRUE` to turn on the subgrid-scale model and the settings of the subgrid-scale model is set inside `Subgrid_scale_model`. In this example, the Vreman's subgrid-scale model is chosen with constant turbulent Prandtl number. All physical transport coefficients are set to zero. The monitoring statistics are also chosen including `KINETIC_ENERGY_AVG` which are required in the special source terms for computing the forcing.
+
+Midpoint diffusive/viscous flux reconstructors with different formal order of accuracy can also be used:
+| Settings | `diffusive_flux_reconstructor` | `constant_sgs` | Formal order of accuracy |
+|:--------:|:------------------------------:|:--------------:|:------------------------:|
+|     1    |     "MIDPOINT_SECOND_ORDER"    |      0.10      |             2            |
+|     2    |     "MIDPOINT_FOURTH_ORDER"    |      0.07      |             4            |
+|     3    |     "MIDPOINT_SIXTH_ORDER"     |      0.06      |             6            |
+
 The following settings are used for `CartesianGeometry`:
 ```
 CartesianGeometry
@@ -159,3 +173,16 @@ To run the simulation with multiple cores, you can try `mpirun/mpiexec/srun`, de
 mpirun -np <number of processors> ../build/src/exec/main <input filename>
 ```
 
+## Results and Visualization
+
+These are the time histories of the kinetic energy with `diffusive_flux_reconstructor` equal `MIDPOINT_SECOND_ORDER`, `MIDPOINT_FOURTH_ORDER`, and `MIDPOINT_SIXTH_ORDER` respectively:
+
+[[/images/tutorials/tutorial_07/KE_time_history.png|width=500px]]
+
+These are the spectra of the x-component of velocity using different settings:
+
+[[/images/tutorials/tutorial_07/Eu.png|width=500px]]
+
+The instantaneous snapshot of x-component of velocity using the sixth order midpoint diffusive/viscous flux reconstructor is shown below:
+
+[[/images/tutorials/tutorial_07/velocity_u_t_350.png|width=500px]]

@@ -1,7 +1,7 @@
 ### Programming language
 We use C++ with the C++11 standard as the programming language for the code.
 
-### Naming convection
+### Naming convention
 It is recommended to use:
 1. `UpperCamelCase` for class names
 2. `lowerCamelCase` for methods and functions

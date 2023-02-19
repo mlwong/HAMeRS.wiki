@@ -37,7 +37,7 @@ The figure below shows the initial configuration of the problem:
 
 ## Initial Conditions
 There are two separate initial condition files for the inviscid and viscous versions of this problem.
-The file containing the initial conditions of the inviscid version of this problem (`RichtmyerMeshkovInstability2D.cpp`) can be found in `problems/Euler/initial_conditions` and the initial conditions should be set up by `ln -sf <absolute path to DoubleMachReflection2D.cpp> src/apps/Euler/ 	RichtmyerMeshkovInstability2D.cpp`. The file containing the initial conditions of the viscous version of this problem (`RichtmyerMeshkovInstability2D.cpp`) can be found in `problems/Navier-Stokes/initial_conditions`.
+The file containing the initial conditions of the inviscid version of this problem (`RichtmyerMeshkovInstability2D.cpp`) can be found in `problems/Euler/initial_conditions` and the initial conditions should be set up by `ln -sf <absolute path to RichtmyerMeshkovInstability2D.cpp> src/apps/Euler/EulerInitialConditions.cpp`. The file containing the initial conditions of the viscous version of this problem (`RichtmyerMeshkovInstability2D.cpp`) can be found in `problems/Navier-Stokes/initial_conditions`.
 
 ## Input File Configurations
 The configurations of the input file are discussed in this section. Only settings of several important blocks are discussed. The first thing to choose in the input file is whether it is an Euler (inviscid) or Navier-Stokes (diffusive and viscous) application.

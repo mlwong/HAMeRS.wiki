@@ -48,3 +48,23 @@ RungeKuttaWeights
     gamma_4 = 0.0, 0.0, 0.0, 0.063692468666290, 0.226007483236906
 }
 ```
+
+The default **TVD-RK3/SSP-RK33** time integration method uses the following weights (no need to specify if used):
+```
+RungeKuttaWeights
+{
+    number_steps = 3
+
+    alpha_0 = 1.0
+    alpha_1 = 0.75, 0.25
+    alpha_2 = 0.33333333333, 0.0, 0.66666666666
+
+    beta_0 = 1.0
+    beta_1 = 0.0, 0.25
+    beta_2 = 0.0, 0.0, 0.66666666666
+
+    gamma_0 = 0.16666666666
+    gamma_1 = 0.0, 0.16666666666
+    gamma_2 = 0.0, 0.0, 0.66666666666
+}
+```

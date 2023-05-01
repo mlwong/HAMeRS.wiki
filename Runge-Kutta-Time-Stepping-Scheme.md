@@ -21,6 +21,7 @@ RungeKuttaWeights
     gamma_2 = 0.0, 0.0, 0.33333333333
     gamma_3 = 0.0, 0.0, 0.0, 0.16666666666
 }
+```
 
 If the five stages fourth-order **SSP-RK54** time integration method is used, the following weights can be added to `RungeKuttaLevelIntegrator` through the `RungeKuttaWeights` section:
 ```

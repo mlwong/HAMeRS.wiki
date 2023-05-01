@@ -3,6 +3,7 @@
   * [Selection of Compilers](https://github.com/mlwong/HAMeRS/wiki/Selection-of-Compilers)
   * [SIMD Vectorization with OpenMP](https://github.com/mlwong/HAMeRS/wiki/SIMD-Vectorization-with-OpenMP)
   * [Restart Capability](https://github.com/mlwong/HAMeRS/wiki/Restart-Capability)
+  * [Runge-Kutta Time Stepping Scheme](https://github.com/mlwong/HAMeRS/wiki/Runge-Kutta-Time-Stepping-Scheme)
 * Programmer Guide
   * [Coding Style](https://github.com/mlwong/HAMeRS/wiki/Coding-Style)
 * Tutorials

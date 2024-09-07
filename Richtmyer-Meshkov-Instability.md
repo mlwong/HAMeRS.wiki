@@ -11,7 +11,7 @@ In this tutorial, the setup of inviscid and viscous simulations of Richtmyer-Mes
 ## Problem Description
 Richtmyer-Meshkov instability (RMI) is a hydrodynamic instability that appears when a shock wave passes through a material interface between fluids of different densities. The instability is initiated from the misalignment in the pressure and density gradients across the shock wave and material interface. This tutorial is a single-mode Richtmyer-Meshkov instability problem with domain size [0, 16λ] x [0, λ). The initial conditions of the problem is given by the following table:
 
-|                      | Pre-shock air | Post-shock air | Post-shock SF<sub>6</sub> |
+|                      | Pre-shock air | Post-shock air | Pre-shock SF<sub>6</sub> |
 |:-------------:       |:-------------:| :-------------:|:-------------:            |
 | ρ (kg/m<sup>3</sup>) | 1.145598      | 1.616874       | 5.972856                  |
 | p (Pa)               | 101325        | 164859         | 101325                    |
